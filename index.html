@@ -1,37 +1,167 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Enlaces de Fabricio</title>
-    <link rel="stylesheet" href="style.css">
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fabricio Toso — Enlaces</title>
+<meta name="description" content="Todos los enlaces de Fabricio Matías Toso en un solo lugar: Instagram, LinkedIn, GitHub, TikTok y portfolio.">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:#0B0F19;color:#E6EDF3;line-height:1.5;min-height:100vh}
+main{max-width:560px;margin:auto;padding:44px 20px 40px;text-align:center}
+.avatar{width:92px;height:92px;border-radius:50%;margin:auto;display:flex;align-items:center;justify-content:center;font-size:2rem;font-weight:800;color:#fff;background:linear-gradient(135deg,#0EA5E9,#34D399)}
+h1{margin:16px 0 2px;font-size:1.7rem}.handle{color:#38BDF8;margin:0}.bio{color:#94A3B8;margin:10px 0 26px}
+.links{display:flex;flex-direction:column;gap:12px;text-align:left}
+.link{display:flex;align-items:center;gap:12px;background:#0F172A;border:1px solid #1E293B;border-radius:14px;padding:16px 18px;color:#E6EDF3;text-decoration:none;font-weight:600;transition:border-color .15s,transform .15s}
+.link:hover{border-color:#38BDF8;transform:translateY(-1px)}
+.link .flecha{margin-left:auto;color:#64748B}
+.link small{display:block;color:#64748B;font-weight:400;font-size:.82rem;overflow-wrap:anywhere}
+.fila{display:flex;gap:8px;align-items:stretch}.fila .link{flex:1;min-width:0}
+.acciones{display:flex;flex-direction:column;gap:6px;justify-content:center}
+.acciones button{padding:5px 10px;font-size:.85rem}
+button{cursor:pointer;border:1px solid #1E293B;background:#111827;color:#E6EDF3;border-radius:10px;padding:10px 16px;font:inherit}
+button:hover{border-color:#38BDF8}button.primary{background:#0EA5E9;border-color:#0EA5E9;color:#fff;font-weight:700}
+.toolbar{margin-top:26px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.panel{margin-top:20px;text-align:left;background:#0F172A;border:1px solid #1E293B;border-radius:16px;padding:20px;display:none}
+.panel.visible{display:block}.panel h2{margin:0 0 6px;font-size:1.1rem}.panel p{color:#94A3B8;font-size:.92rem;margin:0 0 12px}
+label{display:block;margin:12px 0 4px;color:#CBD5E1;font-size:.92rem}
+input[type=text],input[type=url]{width:100%;background:#111827;border:1px solid #1E293B;color:#E6EDF3;border-radius:10px;padding:10px;font:inherit}
+.panel .row{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap}
+.vacio{color:#64748B;text-align:center;padding:24px;border:1px dashed #1E293B;border-radius:14px}
+footer{color:#64748B;font-size:.88rem;margin-top:30px}
+:focus-visible{outline:2px solid #38BDF8;outline-offset:2px}
+</style>
 </head>
 <body>
+<main>
+  <div class="avatar" aria-hidden="true">FT</div>
+  <h1>Fabricio Matías Toso</h1>
+  <p class="handle">@fa.matias</p>
+  <p class="bio">Operador de planta química · SCADA / OT · Desarrollo web. Zaragoza, España.</p>
 
-    <div class="container">
-        <div class="profile-card">
-            <img src="foto.jpg" alt="Tu Foto de Perfil" class="profile-pic">
-            <h1>Fabricio Matías Toso</h1>
-            <p>Desarrollador multiplataformas. Biotecnólogo.</p>
-        </div>
+  <nav class="links" id="lista" aria-label="Enlaces"></nav>
 
-        <div class="links-container">
-            <a href="https://www.linkedin.com/in/fabricio-matias-toso" target="_blank" class="link-button">
-                <span>Linkedin</span>
-            </a>
-            <a href="utiles.html" target="_blank" class="link-button">
-                <span>Herramientas con IA</span>
-            </a>
-            <a href="practicas.html" target="_blank" class="link-button">
-                <span>Apps prácticas</span>
-            </a>
-            <a href="https://open.spotify.com/playlist/37i9dQZF1E8PLImLSEBFSA?si=QkhFxmRrR_ybjiiE5u42tQ" target="_blank" class="link-button">
-                <span>Music Playlist</span>
-            </a>
-        </div>
+  <div class="toolbar">
+    <button id="btnEditar">✏️ Editar enlaces</button>
+  </div>
+
+  <section class="panel" id="panel" aria-labelledby="panelTitulo">
+    <h2 id="panelTitulo">Editar enlaces</h2>
+    <p>Los cambios se guardan solo en este navegador (localStorage). Usá ↑ ↓ para reordenar.</p>
+    <label for="fTitulo">Título</label>
+    <input type="text" id="fTitulo" maxlength="60" placeholder="Ej.: Instagram">
+    <label for="fUrl">URL</label>
+    <input type="url" id="fUrl" placeholder="https://…">
+    <div class="row">
+      <button class="primary" id="btnGuardar">Agregar enlace</button>
+      <button id="btnCancelarEdicion" style="display:none">Cancelar edición</button>
+      <button id="btnRestablecer">Restablecer originales</button>
+      <button id="btnListo">Listo</button>
     </div>
+  </section>
 
-    <script src="script.js"></script>
+  <footer>Hecho con HTML, CSS y JavaScript, sin dependencias.</footer>
+</main>
+
+<script>
+"use strict";
+var CLAVE="simple-links-famatias-v1";
+function uid(){ return Date.now().toString(36)+Math.random().toString(36).slice(2,8); }
+function originales(){
+  return [
+    {id:uid(),titulo:"Instagram",url:"https://www.instagram.com/fa.matias"},
+    {id:uid(),titulo:"LinkedIn",url:"https://www.linkedin.com/in/fabricio-matias-toso"},
+    {id:uid(),titulo:"GitHub",url:"https://github.com/FaMatias"},
+    {id:uid(),titulo:"TikTok",url:"https://www.tiktok.com/@fabriciomatastoso"},
+    {id:uid(),titulo:"Portfolio",url:"https://famatias.github.io/"}
+  ];
+}
+var enlaces;
+try{ var crudo=localStorage.getItem(CLAVE); enlaces=crudo?JSON.parse(crudo):originales(); if(!Array.isArray(enlaces)) enlaces=originales(); }
+catch(e){ enlaces=originales(); }
+function guardar(){ try{ localStorage.setItem(CLAVE,JSON.stringify(enlaces)); }catch(e){} }
+guardar();
+
+var modoEdicion=false, editandoId=null;
+var lista=document.getElementById("lista"), panel=document.getElementById("panel");
+
+function urlSegura(u){
+  try{ var p=new URL(u); return (p.protocol==="https:"||p.protocol==="http:")?p.href:null; }catch(e){ return null; }
+}
+function render(){
+  lista.innerHTML="";
+  if(!enlaces.length){
+    var v=document.createElement("div"); v.className="vacio"; v.textContent="No hay enlaces. Tocá «Editar enlaces» para agregar el primero.";
+    lista.appendChild(v); return;
+  }
+  enlaces.forEach(function(enlace,i){
+    var fila=document.createElement("div"); fila.className="fila";
+    var a=document.createElement("a"); a.className="link";
+    a.href=urlSegura(enlace.url)||"#"; a.target="_blank"; a.rel="noopener noreferrer";
+    var texto=document.createElement("span");
+    texto.textContent=enlace.titulo;
+    var small=document.createElement("small"); small.textContent=enlace.url; texto.appendChild(small);
+    var flecha=document.createElement("span"); flecha.className="flecha"; flecha.textContent="↗"; flecha.setAttribute("aria-hidden","true");
+    a.appendChild(texto); a.appendChild(flecha);
+    fila.appendChild(a);
+
+    if(modoEdicion){
+      var acc=document.createElement("div"); acc.className="acciones";
+      [["↑","Subir",function(){ if(i>0){ var t=enlaces[i-1]; enlaces[i-1]=enlaces[i]; enlaces[i]=t; guardar(); render(); } }],
+       ["↓","Bajar",function(){ if(i<enlaces.length-1){ var t=enlaces[i+1]; enlaces[i+1]=enlaces[i]; enlaces[i]=t; guardar(); render(); } }],
+       ["Editar","Editar",function(){ empezarEdicion(enlace); }],
+       ["Borrar","Borrar",function(){ if(confirm("¿Borrar «"+enlace.titulo+"»?")){ enlaces.splice(i,1); if(editandoId===enlace.id) cancelarEdicion(); guardar(); render(); } }]]
+      .forEach(function(def){
+        var b=document.createElement("button"); b.textContent=def[0];
+        b.setAttribute("aria-label",def[1]+" "+enlace.titulo);
+        b.addEventListener("click",def[2]); acc.appendChild(b);
+      });
+      fila.appendChild(acc);
+    }
+    lista.appendChild(fila);
+  });
+}
+function empezarEdicion(enlace){
+  editandoId=enlace.id;
+  document.getElementById("fTitulo").value=enlace.titulo;
+  document.getElementById("fUrl").value=enlace.url;
+  document.getElementById("btnGuardar").textContent="Guardar cambios";
+  document.getElementById("btnCancelarEdicion").style.display="";
+  document.getElementById("fTitulo").focus();
+}
+function cancelarEdicion(){
+  editandoId=null;
+  document.getElementById("fTitulo").value=""; document.getElementById("fUrl").value="";
+  document.getElementById("btnGuardar").textContent="Agregar enlace";
+  document.getElementById("btnCancelarEdicion").style.display="none";
+}
+document.getElementById("btnEditar").addEventListener("click",function(){
+  modoEdicion=!modoEdicion;
+  panel.classList.toggle("visible",modoEdicion);
+  this.textContent=modoEdicion?"✓ Terminar edición":"✏️ Editar enlaces";
+  if(!modoEdicion) cancelarEdicion();
+  render();
+});
+document.getElementById("btnListo").addEventListener("click",function(){ document.getElementById("btnEditar").click(); });
+document.getElementById("btnCancelarEdicion").addEventListener("click",cancelarEdicion);
+document.getElementById("btnGuardar").addEventListener("click",function(){
+  var titulo=document.getElementById("fTitulo").value.trim();
+  var url=document.getElementById("fUrl").value.trim();
+  if(url && !/^https?:\/\//i.test(url)) url="https://"+url;
+  if(!titulo){ alert("Escribí un título."); return; }
+  if(!urlSegura(url)){ alert("La URL no es válida. Ejemplo: https://ejemplo.com"); return; }
+  if(editandoId){
+    enlaces.forEach(function(e){ if(e.id===editandoId){ e.titulo=titulo; e.url=url; } });
+  } else {
+    enlaces.push({id:uid(),titulo:titulo,url:url});
+  }
+  cancelarEdicion(); guardar(); render();
+});
+document.getElementById("btnRestablecer").addEventListener("click",function(){
+  if(confirm("¿Restablecer los enlaces originales? Se pierden tus cambios en este navegador.")){
+    enlaces=originales(); cancelarEdicion(); guardar(); render();
+  }
+});
+render();
+</script>
 </body>
 </html>
